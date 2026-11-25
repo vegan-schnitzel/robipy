@@ -31,11 +31,14 @@ def coastlines(ax, lw=0.7):
     ax.coastlines('110m', lw=lw, alpha=0.4)
 
 
-def gridlines(ax, lw=0.4):
+# better version: returns the gridliner so it can also be tweaked later!
+def gridlines(ax, **kwargs):
     """
-    Add gridlines with decent default options to cartopy plot.
+    Add gridlines with decent default options to a cartopy plot.
     """
-    ax.gridlines(linewidth=lw, alpha=0.3, color='k', linestyle='--')
+    opts = {"lw": 0.4, "alpha": 0.3, "color": "k", "linestyle": "--"}
+    opts.update(kwargs)
+    return ax.gridlines(**opts)
 
 
 def bgx_box(ax, res=50):
