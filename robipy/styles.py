@@ -4,18 +4,12 @@ Collection of matplotlib styles for different contexts.
 
 import seaborn as sns
 
-# print(plt.rcParams["axes.linewidth"])
-
-# ticks!
-# "grid.linewidth" 1.0
-# "axes.linewidth" 1.25
-# "xtick.major.width" 1.25
-# "xtick.minor.width" 1.0
-
-# whitegrid
-# "axes.linewidth" 1.25
-# "grid.linewidth" 1.0
-
+# figure sizes for my MSc "thesis" layout
+PT_PER_INCH = 72.27  # TeX points, NOT 72
+TEXTWIDTH = 388.85 / PT_PER_INCH
+PAGECENTER = 439.44 / PT_PER_INCH
+PAPERWIDTH = 597.51 / PT_PER_INCH
+TEXTHEIGHT = 570.25 / PT_PER_INCH
 
 STYLES = {
     "explore": {
@@ -30,10 +24,10 @@ STYLES = {
     "thesis": {
         "seaborn_style": "ticks",
         "rcParams": {
-            "savefig.dpi": 300,
+            "savefig.dpi": 400,
             "font.size": 10.95,
             "axes.titlesize": "medium",
-            "font.family": ["Inter", "DejaVu Sans"],
+            "font.family": ["Fira Sans", "Inter", "DejaVu Sans"],
             "mathtext.fontset": "stixsans",    # doesn't support arbitrary OpenType math fonts
             "xtick.color": "0.8",
             "ytick.color": "0.8",
@@ -44,19 +38,19 @@ STYLES = {
             "ytick.labelcolor": "black",
             "pgf.rcfonts": False,  # don't setup fonts from rc parameters
             "pgf.texsystem": "lualatex",
-            "pgf.preamble": "\n".join([
-                r"\usepackage{unicode-math}",  # unicode math setup
-                r"\setmainfont{Fira Sans}[Scale=0.9127110321847455, BoldFont={Fira Sans SemiBold}]",
-                r"\setmathfont{Fira Math}[Scale=0.9127110321847455]",
-            ])
+            "pgf.preamble": r"""\usepackage{unicode-math}
+                                \setmainfont{Fira Sans}[Scale=0.9127110321847455, BoldFont={Fira Sans SemiBold}]
+                                \setmathfont{Fira Math}[Scale=0.9127110321847455]"""
+                                # \setmainfont{Luciole}
+                                # \setmathfont{Luciole Math}"""
         },
     },
     "präsi": {
         "seaborn_style": "white",
         "rcParams": {
-            "savefig.dpi": 300,
+            "savefig.dpi": 400,
             "font.size": 12,  # size of axes labels, not tick labels (they're smaller)
-            "font.family": ["Inter", "DejaVu Sans"],
+            "font.family": ["Fira Sans", "Inter", "DejaVu Sans"],
             "mathtext.fontset": "stixsans",    # doesn't support arbitrary OpenType math fonts
             "text.color": "black",  # "black" finally worked, yay
             "axes.labelcolor": "black",
@@ -64,11 +58,9 @@ STYLES = {
             "ytick.labelcolor": "black",
             "pgf.rcfonts": False,  # don't setup fonts from rc parameters
             "pgf.texsystem": "lualatex",
-            "pgf.preamble": "\n".join([
-                r"\usepackage{unicode-math}",  # unicode math setup
-                r"\setmainfont{Fira Sans}",
-                r"\setmathfont{Fira Math}"
-            ])
+            "pgf.preamble": r"""\usepackage{unicode-math}
+                                \setmainfont{Fira Sans}
+                                \setmathfont{Fira Math}"""
         },
     },
 }
@@ -82,7 +74,7 @@ def add_grid(ax):
     ax.tick_params(which='both', left=False, bottom=False)
 
 
-def apply_style(style_name):
+def apply_style(style_name="thesis"):
     """
     Apply a predefined matplotlib style.
     """
