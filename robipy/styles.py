@@ -2,7 +2,9 @@
 Collection of matplotlib styles for different contexts.
 """
 
+import matplotlib
 import seaborn as sns
+from matplotlib.backends.backend_pgf import FigureCanvasPgf
 
 # figure sizes for my MSc "thesis" layout
 PT_PER_INCH = 72.27  # TeX points, NOT 72
@@ -45,11 +47,35 @@ STYLES = {
                                 # \setmathfont{Luciole Math}"""
         },
     },
+    "paper": {
+        "seaborn_style": "ticks",
+        "rcParams": {
+            "savefig.dpi": 400,
+            "axes.titlesize": "medium",
+            "font.size": 10,
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Fira Sans", "sans-serif"],
+            "mathtext.fontset": "stixsans",
+            "xtick.color": "0.8",
+            "ytick.color": "0.8",
+            "axes.edgecolor": "0.8",
+            "text.color": "black",
+            "axes.labelcolor": "black",
+            "xtick.labelcolor": "black",
+            "ytick.labelcolor": "black",
+            "pgf.rcfonts": False,  # don't setup fonts from rc parameters
+            "pgf.texsystem": "lualatex",
+            "pgf.preamble": r"""\usepackage{unicode-math}
+                                \setmainfont{Fira Sans}
+                                \setsansfont{Fira Sans}
+                                \setmathfont{Fira Math}"""
+        },
+    },
     "präsi": {
         "seaborn_style": "white",
         "rcParams": {
             "savefig.dpi": 400,
-            "font.size": 12,  # size of axes labels, not tick labels (they're smaller)
+            "font.size": 11,  # size of axes labels, not tick labels (they're smaller)
             "font.family": ["Fira Sans", "Inter", "DejaVu Sans"],
             "mathtext.fontset": "stixsans",    # doesn't support arbitrary OpenType math fonts
             "text.color": "black",  # "black" finally worked, yay
@@ -83,4 +109,8 @@ def apply_style(style_name="thesis"):
         style=style["seaborn_style"],
         rc=style["rcParams"],
         context=None,  # important! otherwise seaborn hardcodes some font sizes
+        palette="deep",
+        color_codes=True
     )
+    # registering "pgf" backend for handling pdf output
+    matplotlib.backend_bases.register_backend('pdf', FigureCanvasPgf)
