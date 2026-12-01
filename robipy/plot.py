@@ -24,11 +24,13 @@ def circular_stereo(ax):
     ax.set_boundary(circle, transform=ax.transAxes)
 
 
-def coastlines(ax, lw=0.7):
+def coastlines(ax, **kwargs):
     """
     Add coastlines with decent default options to cartopy plot.
     """
-    ax.coastlines('110m', lw=lw, alpha=0.4)
+    opts = {"resolution": "110m", "lw": 0.7, "alpha": 0.4}
+    opts.update(kwargs)
+    return ax.coastlines(**opts)
 
 
 # better version: returns the gridliner so it can also be tweaked later!
@@ -53,14 +55,16 @@ def bgx_box(ax, res=50):
     )
 
 
-def bhx_box(ax, lw=0.85):
+def bhx_box(ax, **kwargs):
     """
     Draw BHx bounding box from serreze2011 ("characteristics of BH" paper)
     """
-    ax.plot(
+    opts = {"lw": 0.85, "ls": "--", "color": "k", "alpha": 0.9}
+    opts.update(kwargs)
+    return ax.plot(
         np.hstack((np.linspace(180, 225, 50), np.linspace(225, 180, 50), 180)).ravel(),
         np.hstack((np.repeat(72.5, 50), np.repeat(80, 50), 72.5)).ravel(),
-        marker=None, c='k', ls="--", lw=lw, alpha=0.9, transform=ccrs.PlateCarree()
+        marker=None, transform=ccrs.PlateCarree(), **opts
     )
 
 
