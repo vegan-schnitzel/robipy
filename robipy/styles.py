@@ -12,15 +12,61 @@ TEXTWIDTH = 388.85 / PT_PER_INCH
 PAGECENTER = 439.44 / PT_PER_INCH
 PAPERWIDTH = 597.51 / PT_PER_INCH
 TEXTHEIGHT = 570.25 / PT_PER_INCH
+CM = 1/2.54  # centimeters in inches
 
 STYLES = {
-    "explore": {
-        "seaborn_style": "whitegrid",
+    "general": {
+        "seaborn_style": "ticks",
         "rcParams": {
-            "savefig.dpi": 300,
-            "font.size": 12,  # size of axes labels, not tick labels (they're smaller)
-            "font.family": ["Inter", "DejaVu Sans"],
-            "mathtext.fontset": "stixsans",    # doesn't support arbitrary OpenType math fonts
+            "savefig.dpi": 400,
+            "axes.titlesize": "medium",
+            "font.size": 10,
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Fira Sans", "DejaVu Sans"],
+            "mathtext.fontset": "stixsans",
+            "xtick.color": "0.8",
+            "ytick.color": "0.8",
+            "axes.edgecolor": "0.8",
+            "text.color": "black",
+            "axes.labelcolor": "black",
+            "xtick.labelcolor": "black",
+            "ytick.labelcolor": "black",
+            "pgf.rcfonts": False,  # don't setup fonts from rc parameters
+            "pgf.texsystem": "lualatex",
+            "pgf.preamble": r"""\usepackage{unicode-math}
+                                \setmainfont{Fira Sans}
+                                \setsansfont{Fira Sans}
+                                \setmathfont{Fira Math}"""
+        },
+    },
+    "paper": {
+        "seaborn_style": "ticks",
+        "rcParams": {
+            "savefig.dpi": 600,
+            "font.size": 10,
+            "axes.titlesize": "medium",
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Fira Sans"],  # TeX Gyre Heros (use unicode symbols)
+            "mathtext.fontset": "stixsans",
+            "grid.linewidth": 0.8,
+            "xtick.major.width": 0.8,
+            "ytick.major.width": 0.8,
+            "hatch.linewidth": 0.4,  # sometimes ignored
+            "grid.color": "0.8",
+            "xtick.color": "0.2",
+            "ytick.color": "0.2",
+            "axes.edgecolor": "0.2",
+            "hatch.color": "0.2",
+            "text.color": "black",
+            "axes.labelcolor": "black",
+            "xtick.labelcolor": "black",
+            "ytick.labelcolor": "black",
+            "pgf.rcfonts": False,  # don't setup fonts from rc parameters
+            "pgf.texsystem": "lualatex",
+            "pgf.preamble": r"""\usepackage{unicode-math}
+                                \setmainfont{Fira Sans}
+                                \setsansfont{Fira Sans}
+                                \setmathfont{Fira Math}"""
         },
     },
     "thesis": {
@@ -45,30 +91,6 @@ STYLES = {
                                 \setmathfont{Fira Math}[Scale=0.9127110321847455]"""
                                 # \setmainfont{Luciole}
                                 # \setmathfont{Luciole Math}"""
-        },
-    },
-    "paper": {
-        "seaborn_style": "ticks",
-        "rcParams": {
-            "savefig.dpi": 400,
-            "axes.titlesize": "medium",
-            "font.size": 10,
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Fira Sans", "sans-serif"],
-            "mathtext.fontset": "stixsans",
-            "xtick.color": "0.8",
-            "ytick.color": "0.8",
-            "axes.edgecolor": "0.8",
-            "text.color": "black",
-            "axes.labelcolor": "black",
-            "xtick.labelcolor": "black",
-            "ytick.labelcolor": "black",
-            "pgf.rcfonts": False,  # don't setup fonts from rc parameters
-            "pgf.texsystem": "lualatex",
-            "pgf.preamble": r"""\usepackage{unicode-math}
-                                \setmainfont{Fira Sans}
-                                \setsansfont{Fira Sans}
-                                \setmathfont{Fira Math}"""
         },
     },
     "präsi": {
@@ -100,7 +122,7 @@ def add_grid(ax):
     ax.tick_params(which='both', left=False, bottom=False)
 
 
-def apply_style(style_name="thesis"):
+def apply_style(style_name="general"):
     """
     Apply a predefined matplotlib style.
     """
