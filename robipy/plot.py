@@ -59,7 +59,7 @@ def bhx_box(ax, **kwargs):
     """
     Draw BHx bounding box from serreze2011 ("characteristics of BH" paper)
     """
-    opts = {"lw": 0.85, "ls": "--", "color": "k", "alpha": 0.9}
+    opts = {"lw": 0.8, "ls": "--", "color": "k", "alpha": 0.9}
     opts.update(kwargs)
     return ax.plot(
         np.hstack((np.linspace(180, 225, 50), np.linspace(225, 180, 50), 180)).ravel(),
@@ -103,9 +103,9 @@ class MidpointNormalize(mpl.colors.Normalize):
     Creates a subclass of mpl.colors.Normalize based on:
     https://stackoverflow.com/a/50003503
     """
-    def __init__(self, vmin=None, vmax=None, midpoint=0, clip=False):
+    def __init__(self, midpoint=0, **kwargs):
+        super().__init__(**kwargs)
         self.midpoint = midpoint
-        super().__init__(vmin, vmax, clip)
 
     def __call__(self, value):
         nmin, nmid, nmax = self._normalized_bounds()
@@ -120,11 +120,31 @@ class MidpointNormalize(mpl.colors.Normalize):
 
 class ClippedAutoLocator(mpl.ticker.MaxNLocator):
     """
-    Subclass of mpl.ticker.AutoLocator that strictly clips ticks to [vmin, vmax].
+    Subclass of mpl.ticker.MaxNLocator that strictly clips ticks to [vmin, vmax].
     """
-    def __init__(self, nbins='auto', steps=[1, 2, 2.5, 5, 10]):
+    def __init__(self, nbins='auto', steps=[1, 2, 2.5, 5, 10], include_ends=False):
         super().__init__(nbins=nbins, steps=steps)
+        self.include_ends = include_ends
 
     def tick_values(self, vmin, vmax):
         ticks = super().tick_values(vmin, vmax)
-        return ticks[(ticks >= vmin) & (ticks <= vmax)]
+        ticks = ticks[(ticks >= vmin) & (ticks <= vmax)]
+        if self.include_ends:
+            ticks = np.concatenate([[vmin, vmax], ticks])
+        return ticks
+
+
+class EndRoundingFormatter(mpl.ticker.ScalarFormatter):
+    """
+    ScalarFormatter that formats the ticks at vmin/vmax with a fixed number
+    of decimals; all other ticks keep the default formatting.
+    """
+    def __init__(self, decimals=2, **kwargs):
+        super().__init__(**kwargs)
+        self.decimals = decimals
+
+    def __call__(self, x, pos=None):
+        vmin, vmax = self.axis.get_view_interval()
+        if np.isclose(x, vmin) or np.isclose(x, vmax):
+            return f"{x:.{self.decimals}f}"
+        return f"{x:g}"
