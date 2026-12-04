@@ -137,14 +137,15 @@ class ClippedAutoLocator(mpl.ticker.MaxNLocator):
 class EndRoundingFormatter(mpl.ticker.ScalarFormatter):
     """
     ScalarFormatter that formats the ticks at vmin/vmax with a fixed number
-    of decimals; all other ticks keep the default formatting.
+    of decimals; all inner ticks get different fixed number of decimals.
     """
-    def __init__(self, decimals=2, **kwargs):
+    def __init__(self, inner_decimals=0, end_decimals=2, **kwargs):
         super().__init__(**kwargs)
-        self.decimals = decimals
+        self.inner_decimals = inner_decimals
+        self.end_decimals = end_decimals
 
     def __call__(self, x, pos=None):
         vmin, vmax = self.axis.get_view_interval()
         if np.isclose(x, vmin) or np.isclose(x, vmax):
-            return f"{x:.{self.decimals}f}"
-        return f"{x:g}"
+            return f"{x:.{self.end_decimals}f}"
+        return f"{x:.{self.inner_decimals}f}"
